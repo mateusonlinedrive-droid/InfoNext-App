@@ -1,0 +1,120 @@
+name: Restaurar canal compatível E-Control 0.8.0
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/restore-econtrol-080.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-approved-econtrol-080
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copiar e conferir somente a versão 0.8.0 aprovada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          """Copy only the previously approved 0.8.0 release into its legacy update channel."""
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tempfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          
+          SOURCE='mateusonlinedrive-droid/E-Control'
+          TARGET='mateusonlinedrive-droid/InfoNext-App'
+          TAG='v0.8.0'
+          EXPECTED={
+           'E-Control-Setup-0.8.0.exe':(62248511,'8fb38e6fe65d5e6f915223ae7c2dc01867ae01be36c9c2d47e96984e8abb87ef'),
+           'InfoNext-0.8.0-win64.zip':(48484369,'2f29be8a3463b441a60262070a26bd0497c636f8af75630c5575c8daa35d52da'),
+           'InfoNext-update.json':(364,'fee0bc718992d26764d540763a449d07acd20f2b7fc51ca5a9c2f785ddebd091'),
+           'InfoNext-update.sig':(88,'cfa448b43601c36b1cd0ff431a82fea279c3e9b6c4fe25ff31151cc6d72c389b'),
+          }
+          
+          def digest(path):
+           h=hashlib.sha256()
+           with path.open('rb') as f:
+            for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+           return h.hexdigest()
+          
+          def validate(folder):
+           for name,(size,sha) in EXPECTED.items():
+            path=folder/name
+            if path.stat().st_size!=size or digest(path)!=sha:raise RuntimeError('Approved asset mismatch: '+name)
+           manifest=json.loads((folder/'InfoNext-update.json').read_bytes())
+           if manifest['repository']!=TARGET or manifest['tag']!=TAG or manifest['version']!='0.8.0':raise RuntimeError('Wrong compatibility manifest')
+           package=manifest['asset_name']
+           if package!='InfoNext-0.8.0-win64.zip' or manifest['payload_sha256']!=EXPECTED[package][1] or manifest['payload_size']!=EXPECTED[package][0]:raise RuntimeError('Wrong signed payload')
+           # Exact SHA-256 pins include the approved signature bytes. Desktop clients
+           # independently verify Ed25519 against their already-installed public key.
+           if len(base64.b64decode((folder/'InfoNext-update.sig').read_bytes(),validate=True))!=64:raise RuntimeError('Invalid signature encoding')
+          
+          def restore():
+           if os.environ.get('GITHUB_REPOSITORY')!=TARGET:raise RuntimeError('This workflow only runs in the compatibility repository')
+           token=os.environ['GH_TOKEN']
+           def api(method,path,body=None):
+            url='https://api.github.com'+path
+            data=None if body is None else json.dumps(body).encode()
+            headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'E-Control-compatibility-restore','Content-Type':'application/json'}
+            with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=headers,method=method),timeout=90) as r:return json.load(r)
+           source=api('GET','/repos/'+SOURCE+'/releases/tags/'+TAG)
+           if source['draft'] or source['prerelease'] or source['tag_name']!=TAG:raise RuntimeError('Source is not the approved public release')
+           source_assets={a['name']:a for a in source['assets']}
+           folder=Path(tempfile.mkdtemp(prefix='econtrol-approved-080-'))
+           for name,(size,sha) in EXPECTED.items():
+            asset=source_assets[name]
+            if asset['size']!=size or asset['digest']!='sha256:'+sha or asset['state']!='uploaded':raise RuntimeError('Source metadata mismatch: '+name)
+            url=asset['browser_download_url']
+            expected='https://github.com/'+SOURCE+'/releases/download/'+TAG+'/'+name
+            if url!=expected:raise RuntimeError('Unexpected asset URL')
+            # Downloads are public. The workflow credential is never sent to download hosts.
+            with urllib.request.urlopen(url,timeout=120) as response,(folder/name).open('wb') as output:
+             count=0
+             while chunk:=response.read(1024*1024):
+              count+=len(chunk)
+              if count>size:raise RuntimeError('Download too large: '+name)
+              output.write(chunk)
+           validate(folder)
+           releases=api('GET','/repos/'+TARGET+'/releases?per_page=100')
+           target=next((r for r in releases if r['tag_name']==TAG),None)
+           if target is None:
+            target=api('POST','/repos/'+TARGET+'/releases',{'tag_name':TAG,'target_commitish':'main','name':'E-Control 0.8.0 — Atualização compatível','draft':True,'prerelease':False})
+           release_id=target['id']
+           existing={a['name']:a for a in api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')}
+           for name,(size,sha) in EXPECTED.items():
+            old=existing.get(name)
+            if old:
+             if old['size']==size and old.get('digest')=='sha256:'+sha and old['state']=='uploaded':
+              print('Already verified: '+name);continue
+             raise RuntimeError('An asset with different bytes already exists; no overwrite: '+name)
+            url=f'https://uploads.github.com/repos/{TARGET}/releases/{release_id}/assets?name='+urllib.parse.quote(name)
+            request=urllib.request.Request(url,data=(folder/name).read_bytes(),headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/octet-stream'},method='POST')
+            with urllib.request.urlopen(request,timeout=180) as response:uploaded=json.load(response)
+            if uploaded['size']!=size or uploaded.get('digest')!='sha256:'+sha or uploaded['state']!='uploaded':raise RuntimeError('Upload did not verify: '+name)
+            print('Uploaded and verified: '+name)
+           assets=api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')
+           for name,(size,sha) in EXPECTED.items():
+            a=next(a for a in assets if a['name']==name)
+            if a['size']!=size or a.get('digest')!='sha256:'+sha:raise RuntimeError('Final asset mismatch')
+           body='O repositório principal do produto é https://github.com/'+SOURCE+'.\n\nEste canal preserva a atualização automática das instalações já distribuídas. Os arquivos são os mesmos pacotes assinados e aprovados da versão 0.8.0.\n\nNo aplicativo, use Verificar atualizações, aguarde o download, salve suas edições e feche para instalar. Para primeira instalação, baixe E-Control-Setup-0.8.0.exe.\n\nO E-Control está em beta e pode receber correções e melhorias.'
+           published=api('PATCH',f'/repos/{TARGET}/releases/{release_id}',{'tag_name':TAG,'name':'E-Control 0.8.0 — Atualização compatível','body':body,'draft':False,'prerelease':False,'make_latest':'true'})
+           latest=api('GET','/repos/'+TARGET+'/releases/latest')
+           if latest['id']!=published['id'] or latest['draft'] or latest['tag_name']!=TAG:raise RuntimeError('Latest release verification failed')
+           print('Compatibility channel restored: '+latest['html_url'])
+          
+          if __name__=='__main__':restore()
+          PY
