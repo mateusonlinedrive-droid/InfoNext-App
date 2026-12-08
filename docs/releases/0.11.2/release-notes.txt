@@ -1,0 +1,16 @@
+E-Control 0.11.2 — Visual renovado e integração do Invater
+
+- Fundo em degradê ciano e coral, com temas claro e escuro e animação leve.
+- Cabeçalhos e cartões mais organizados; navegação responsiva com ícones no Invater e acesso pelo teclado.
+- Um único login Google autoriza a conta e carrega a planilha, respeitando as permissões de edição.
+- Contabilização dos convites confirmados no Invater na Visão geral e nos relatórios semanais e mensais.
+- Vínculo das lojas do Invater com as marcas da planilha, com revisão quando o nome não puder ser identificado com segurança.
+- Histórico de creators, acompanhamento de amostras e plano diário na aba Invater.
+- Conciliação de registros manuais antes da importação, para evitar duplicidade. Rascunhos não contam como convites enviados.
+- Ajustes de desempenho durante a rolagem, campos numéricos e janelas de edição.
+
+A sincronização consulta a pasta do Invater selecionada em cada computador. Configure esse caminho na aba Invater; mantenha o E-Control aberto para sincronizar. A confirmação final dos envios continua no Invater/TikTok Shop.
+
+Para atualizar: clique em Verificar atualizações, aguarde o download, salve suas alterações e feche o aplicativo. O pacote será instalado ao fechar. Para primeira instalação, baixe E-Control-Setup-0.11.2.exe.
+
+O aplicativo continua em versão beta. Cada pessoa usa sua própria conta Google e precisa de acesso à empresa e à planilha. O pacote de atualização é verificado com a chave já distribuída aos computadores.

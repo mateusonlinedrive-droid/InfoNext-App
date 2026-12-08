@@ -1,0 +1,23 @@
+name: Sugerir uma melhoria
+description: Proponha uma evolução para o fluxo de trabalho ou para a interface.
+title: "[Melhoria] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual dificuldade você quer resolver?
+      description: Conte o que precisa fazer no dia a dia.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Como a melhoria ajudaria?
+      description: Descreva o comportamento desejado e quem seria beneficiado.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Exemplo ou referência
+      description: Opcional. Utilize dados fictícios ao ilustrar o fluxo.

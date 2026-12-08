@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="600" viewBox="0 0 1440 600" role="img" aria-labelledby="title desc">
+<title id="title">E-Control — Sua operação. No controle.</title><desc id="desc">Identidade E-Control em grafite, ciano e coral. Matz Inc.</desc>
+<defs>
+ <radialGradient id="cyan"><stop stop-color="#25f4ee" stop-opacity=".18"/><stop offset="1" stop-color="#25f4ee" stop-opacity="0"/></radialGradient>
+ <radialGradient id="coral"><stop stop-color="#fe2c55" stop-opacity=".18"/><stop offset="1" stop-color="#fe2c55" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge"><stop stop-color="#25f4ee"/><stop offset="1" stop-color="#fe2c55"/></linearGradient>
+ <path id="mark" d="M25 22H76V34H39V44H67V56H39V66H76V78H25Z"/>
+</defs><g font-family="Inter,Segoe UI,Arial,sans-serif"><rect width="1440" height="600" rx="24" fill="#101118"/>
+<ellipse cx="1280" cy="60" rx="700" ry="520" fill="url(#cyan)"/><ellipse cx="80" cy="620" rx="720" ry="520" fill="url(#coral)"/>
+<path d="M0 599H1440" stroke="url(#edge)" stroke-width="3"/>
+<g transform="translate(64 56) scale(0.64)"><rect width="100" height="100" rx="24" fill="#19212c" stroke="#33404c"/><use href="#mark" fill="#25f4ee" transform="translate(-3 -3)"/><use href="#mark" fill="#fe2c55" transform="translate(3 3)"/><use href="#mark" fill="#f4f6fb"/><path d="M80 44H90V56H80Z" fill="#25f4ee"/></g>
+<text x="148" y="86" fill="#f4f6fb" font-size="26" font-weight="700" letter-spacing="-.6">E-Control</text>
+<text x="149" y="108" fill="#9ca9bb" font-size="11" letter-spacing="2.8">MATZ INC.</text>
+<rect x="548" y="65" width="80" height="30" rx="15" fill="#263439" stroke="#386061"/><circle cx="566" cy="80" r="3" fill="#25f4ee"/><text x="578" y="85" fill="#b4f9f6" font-size="11" font-weight="600" letter-spacing="1">BETA</text>
+<text x="64" y="204" fill="#9ca9bb" font-size="12" letter-spacing="3">SEU CENTRO DE OPERAÇÃO TIKTOK SHOP</text>
+<text x="59" y="291" fill="#f4f6fb" font-size="76" font-weight="750" letter-spacing="-3.8">Sua operação.</text>
+<text x="59" y="379" fill="#f4f6fb" font-size="76" font-weight="750" letter-spacing="-3.8">No <tspan fill="#25f4ee">controle.</tspan></text>
+<text x="66" y="435" fill="#b1baca" font-size="21">Marcas, demandas e resultados em um só fluxo.</text>
+<rect x="64" y="490" width="144" height="40" rx="20" fill="#191e29" stroke="#303744"/><text x="90" y="515" fill="#f4f6fb" font-size="13">Para Windows</text>
+<rect x="220" y="490" width="171" height="40" rx="20" fill="#191e29" stroke="#303744"/><text x="246" y="515" fill="#f4f6fb" font-size="13">Login com Google</text>
+<rect x="403" y="490" width="199" height="40" rx="20" fill="#191e29" stroke="#303744"/><text x="428" y="515" fill="#f4f6fb" font-size="13">Atualização automática</text>
+<g transform="translate(768 106)">
+ <rect x="0" y="0" width="604" height="408" rx="20" fill="#10151e" stroke="#354450"/>
+ <rect x="16" y="16" width="572" height="48" rx="10" fill="#19212c"/>
+ <circle cx="38" cy="40" r="4" fill="#25f4ee"/><text x="55" y="45" fill="#e9eef5" font-size="15" font-weight="650">Visão geral</text>
+ <rect x="452" y="28" width="120" height="25" rx="12" fill="#273941"/><text x="467" y="45" fill="#8ce3df" font-size="10">Seu workspace</text>
+ <rect x="20" y="82" width="272" height="112" rx="12" fill="#191e29" stroke="#303744"/>
+ <text x="38" y="109" fill="#a6b4c6" font-size="10" letter-spacing="1">CONVITES ENVIADOS</text>
+ <path d="M40 166L82 149L126 153L166 131L212 140L268 121" stroke="#25f4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <rect x="306" y="82" width="278" height="112" rx="12" fill="#191e29" stroke="#303744"/>
+ <text x="324" y="109" fill="#a6b4c6" font-size="10" letter-spacing="1">AMOSTRAS APROVADAS</text>
+ <path d="M326 166L370 161L413 144L459 151L502 135L558 124" stroke="#fe2c55" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <rect x="20" y="210" width="356" height="148" rx="12" fill="#191e29" stroke="#303744"/>
+ <text x="38" y="240" fill="#edf3fa" font-size="14" font-weight="650">Produção por loja</text>
+ <rect x="38" y="259" width="316" height="8" rx="4" fill="#2c3441"/><rect x="38" y="259" width="239" height="8" rx="4" fill="#25f4ee"/>
+ <rect x="38" y="285" width="316" height="8" rx="4" fill="#2c3441"/><rect x="38" y="285" width="170" height="8" rx="4" fill="#c3eff0"/>
+ <rect x="38" y="311" width="316" height="8" rx="4" fill="#2c3441"/><rect x="38" y="311" width="202" height="8" rx="4" fill="#fe2c55"/>
+ <rect x="390" y="210" width="194" height="148" rx="12" fill="#191e29" stroke="#303744"/>
+ <circle cx="487" cy="275" r="34" fill="none" stroke="#303744" stroke-width="12"/>
+ <circle cx="487" cy="275" r="34" fill="none" stroke="#25f4ee" stroke-width="12" stroke-dasharray="140 214" transform="rotate(-90 487 275)"/>
+ <text x="487" y="337" text-anchor="middle" fill="#a6b4c6" font-size="11">Metas por loja</text>
+ <text x="20" y="385" fill="#738396" font-size="10" letter-spacing=".5">ILUSTRAÇÃO DO FLUXO · DADOS DEMONSTRATIVOS</text>
+</g></g></svg>

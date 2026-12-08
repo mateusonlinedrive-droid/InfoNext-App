@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="52" viewBox="0 0 180 52" role="img" aria-labelledby="title desc">
+<title id="title">Ver versões</title><desc id="desc">Identidade E-Control em grafite, ciano e coral. Matz Inc.</desc>
+<defs>
+ <radialGradient id="cyan"><stop stop-color="#25f4ee" stop-opacity=".18"/><stop offset="1" stop-color="#25f4ee" stop-opacity="0"/></radialGradient>
+ <radialGradient id="coral"><stop stop-color="#fe2c55" stop-opacity=".18"/><stop offset="1" stop-color="#fe2c55" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge"><stop stop-color="#25f4ee"/><stop offset="1" stop-color="#fe2c55"/></linearGradient>
+ <path id="mark" d="M25 22H76V34H39V44H67V56H39V66H76V78H25Z"/>
+</defs><g font-family="Inter,Segoe UI,Arial,sans-serif"><rect x="1" y="1" width="178" height="50" rx="12" fill="#191c25" stroke="#34424f"/><text x="90.0" y="32" text-anchor="middle" fill="#f4f6fb" font-size="15" font-weight="650">Ver versões</text></g></svg>

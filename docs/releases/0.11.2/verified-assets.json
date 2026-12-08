@@ -1,0 +1,35 @@
+{
+  "version": "0.11.2",
+  "signature_valid": true,
+  "payload_valid": true,
+  "installer": {
+    "payload_valid": true,
+    "version": "0.11.2",
+    "file_count": 1685,
+    "user_tokens_included": false
+  },
+  "github_published": true,
+  "assets": {
+    "E-Control-Setup-0.11.2.exe": {
+      "size": 79116753,
+      "sha256": "bcda057710670ff997a6170a72f62bc14b4cfc4f98e50e245a9420533dda2d97"
+    },
+    "InfoNext-0.11.2-win64.zip": {
+      "size": 57398086,
+      "sha256": "46688b5493975bcbd2e5ba0e54d2c79da952058d71908107c405da1cf4ecd7ce"
+    },
+    "InfoNext-update.json": {
+      "size": 367,
+      "sha256": "0186f6611a870e24decc2776ba2d04f02cb9e141a7fc404afb513de224d6cbab"
+    },
+    "InfoNext-update.sig": {
+      "size": 88,
+      "sha256": "a44634863a7ee156459bd59912cba88c63b7ab3ad1c3f76fa8cb6c3b3033236e"
+    },
+    "LEIA-ME.txt": {
+      "size": 3933,
+      "sha256": "0949e88ec584abfcaf8a6f5b60c32e7da75d550490ca00c59c30c6bfabeb88a7"
+    }
+  },
+  "release_url": "https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/tag/v0.11.2"
+}

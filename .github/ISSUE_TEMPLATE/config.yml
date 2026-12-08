@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guia de uso do E-Control
+    url: https://github.com/mateusonlinedrive-droid/InfoNext-App/blob/main/docs/GUIA.md
+    about: Aprenda a instalar, conectar e utilizar os recursos.
+  - name: Downloads e atualizações
+    url: https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/latest
+    about: Consulte as novidades e a versão mais recente.

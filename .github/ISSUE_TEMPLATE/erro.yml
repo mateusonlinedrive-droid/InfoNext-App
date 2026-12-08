@@ -1,0 +1,50 @@
+name: Relatar um erro
+description: Informe uma falha de funcionamento ou de interface.
+title: "[Erro] "
+body:
+  - type: markdown
+    attributes:
+      value: "Este formulário é público. Remova dados de clientes e credenciais das capturas."
+  - type: input
+    id: version
+    attributes:
+      label: Versão do E-Control
+      placeholder: "Ex.: 0.11.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - Login e planilha
+        - Visão geral
+        - Marcas e regras
+        - Demandas e ações
+        - Invater
+        - Relatórios
+        - Equipe e perfil
+        - Instalação ou atualização
+        - Outra tela
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Descreva os passos até o problema aparecer.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Resultado observado
+      description: Inclua a mensagem de erro e, se ajudar, uma captura sem dados pessoais.
+    validations:
+      required: true
