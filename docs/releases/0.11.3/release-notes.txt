@@ -1,0 +1,15 @@
+E-Control 0.11.3 — Navegação e estabilidade
+
+- Novo menu lateral organizado por áreas, com cartão de perfil, cargo e time, atalhos compactos e modo recolhido.
+- Cores compartilhadas nos temas claro e escuro; buscas do guia e da administração seguem o padrão do aplicativo.
+- Ajustes em janelas e tarefas em segundo plano para evitar bloqueios ao salvar e fechar formulários.
+- Botões de relatório e indicadores da visão geral se reorganizam em telas menores.
+- Ctrl+K direciona a busca para a aba atual.
+- Preparação de relatórios em segundo plano e correção do histórico local do Invater ao consultar relatórios de outra pessoa.
+- Mensagens de erro da planilha mais precisas para conexão, sessão, permissões e configuração da API.
+
+Validação local: 183 testes do aplicativo e 20 testes do serviço aprovados; abertura do executável e atalhos conferidos.
+
+Para atualizar: clique em Verificar atualizações, aguarde o download, salve suas alterações e feche o aplicativo. A instalação ocorre ao fechar. Para a primeira instalação, baixe E-Control-Setup-0.11.3.exe.
+
+O aplicativo continua em beta. Cada integrante entra com sua própria conta Google e precisa de acesso à equipe e à planilha. O instalador permanece sem certificado Authenticode; o pacote de atualização é validado pela assinatura de atualização já reconhecida pelo E-Control.

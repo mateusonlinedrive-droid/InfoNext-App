@@ -4,8 +4,8 @@ Este é o canal público de instaladores, atualizações e ajuda do E-Control. O
 
 - [Guia de uso](GUIA.md)
 - [Relatórios de desempenho](RELATORIOS_DE_DESEMPENHO.md)
-- [Notas da versão 0.11.2](releases/0.11.2/release-notes.txt)
-- [Arquivos verificados](releases/0.11.2/verified-assets.json)
+- [Notas da versão 0.11.3](releases/0.11.3/release-notes.txt)
+- [Arquivos verificados](releases/0.11.3/verified-assets.json)
 - [Ajuda](../SUPPORT.md)
 - [Site oficial](https://e-control-matz.pages.dev/)
 

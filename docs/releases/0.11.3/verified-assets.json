@@ -1,0 +1,22 @@
+{
+  "E-Control-Setup-0.11.3.exe": {
+    "size": 79132832,
+    "sha256": "6fadc92c66203f314d08ed730e80a93e30ba962612d7c2f88d27ff7d40232174"
+  },
+  "InfoNext-0.11.3-win64.zip": {
+    "size": 57413568,
+    "sha256": "98a9a997013eaa3ad9e2c2a551ddf27995ed14e6e46d1a7d4b0b9f47442df2cc"
+  },
+  "InfoNext-update.json": {
+    "size": 367,
+    "sha256": "2eb2f523ec45033b16b43cda96718c5a6342b399a5f49f0436c566e8f5ddb030"
+  },
+  "InfoNext-update.sig": {
+    "size": 88,
+    "sha256": "56309fe0cc77210679dc943666f50161a5f6d22d913a89bee92c4baf02598ee4"
+  },
+  "LEIA-ME.txt": {
+    "size": 3892,
+    "sha256": "8ac295a5ed8e0d47e4e84ddc4cc32de8d0b09575964718a01bc6a630b68c2ff7"
+  }
+}

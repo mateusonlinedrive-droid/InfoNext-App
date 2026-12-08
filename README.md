@@ -1,7 +1,7 @@
 <p align="center"><img src=".github/assets/e-control-cover.svg" alt="E-Control — Sua operação. No controle. Matz Inc." width="100%"></p>
 
 <p align="center">
-<a href="https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/download/v0.11.2/E-Control-Setup-0.11.2.exe"><img src=".github/assets/download-windows.svg" alt="Baixar E-Control 0.11.2 para Windows" width="250" height="52"></a>
+<a href="https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/download/v0.11.3/E-Control-Setup-0.11.3.exe"><img src=".github/assets/download-windows.svg" alt="Baixar E-Control 0.11.3 para Windows" width="250" height="52"></a>
 &nbsp;
 <a href="https://github.com/mateusonlinedrive-droid/InfoNext-App/releases"><img src=".github/assets/view-releases.svg" alt="Ver versões e novidades" width="180" height="52"></a>
 </p>
@@ -10,7 +10,7 @@
 
 <p align="center"><img src=".github/assets/product-status.svg" alt="Beta · Windows · Google Sheets · Invater integrado" width="740"></p>
 
-[Conheça o site oficial](https://e-control-matz.pages.dev/) · Canal público de distribuição e suporte. O código do produto é privado.
+Este é o canal público de downloads, atualizações e ajuda. O código do produto é privado. [Site](https://e-control-matz.pages.dev/) · [Distribuição e ajuda públicas](https://github.com/mateusonlinedrive-droid/InfoNext-App).
 
 ## Conheça o E-Control
 
@@ -81,7 +81,7 @@ O instalador inclui o necessário para executar o aplicativo. Não é preciso in
 
 **Verificar atualizações → aguardar o download → salvar as edições → fechar o aplicativo.**
 
-A atualização é instalada ao fechar e o pacote é conferido com a assinatura de atualização já reconhecida pelo aplicativo. O canal público de distribuição atende as instalações atuais e anteriores, sem exigir login no GitHub.
+A atualização é instalada ao fechar e o pacote é conferido com a assinatura de atualização já reconhecida pelo aplicativo. O canal de compatibilidade atende as instalações anteriores.
 
 ## Encontre o próximo passo
 
@@ -92,7 +92,7 @@ A atualização é instalada ao fechar e o pacote é conferido com a assinatura 
 | Registrar produção e gerar relatórios | [Guia dos relatórios](docs/RELATORIOS_DE_DESEMPENHO.md) |
 | Relatar um problema ou propor uma melhoria | [Central de ajuda](SUPPORT.md) |
 | Consultar o tratamento de dados | [Política de privacidade](https://e-control-matz.pages.dev/privacidade.html) |
-| Encontrar os guias de uso | [Mapa da documentação](docs/README.md) |
+| Encontrar a documentação técnica | [Mapa da documentação](docs/README.md) |
 
 ---
 
