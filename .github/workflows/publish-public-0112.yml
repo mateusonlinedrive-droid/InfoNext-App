@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12.0"
-      - name: Copiar somente os arquivos assinados e aprovados da versÃ£o 0.11.2
+      - name: Copiar somente os arquivos assinados e aprovados da versão 0.11.2
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -106,7 +106,7 @@ jobs:
            releases=api('GET','/repos/'+TARGET+'/releases?per_page=100')
            target=next((r for r in releases if r['tag_name']==TAG),None)
            if target is None:
-            target=api('POST','/repos/'+TARGET+'/releases',{'tag_name':TAG,'target_commitish':'main','name':'E-Control 0.11.2 â€” Matz Inc.','draft':True,'prerelease':False})
+            target=api('POST','/repos/'+TARGET+'/releases',{'tag_name':TAG,'target_commitish':'main','name':'E-Control 0.11.2 — Matz Inc.','draft':True,'prerelease':False})
            release_id=target['id']
            existing={a['name']:a for a in api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')}
            for name,(size,sha) in EXPECTED.items():
@@ -125,7 +125,7 @@ jobs:
             a=next(a for a in assets if a['name']==name)
             if a['size']!=size or a.get('digest')!='sha256:'+sha:raise RuntimeError('Final asset mismatch')
            body=target.get('body') or 'E-Control 0.11.2 — Visual renovado e integração do Invater\n\n- Fundo em degradê ciano e coral, com temas claro e escuro e animação leve.\n- Cabeçalhos e cartões mais organizados; navegação responsiva com ícones no Invater e acesso pelo teclado.\n- Um único login Google autoriza a conta e carrega a planilha, respeitando as permissões de edição.\n- Contabilização dos convites confirmados no Invater na Visão geral e nos relatórios semanais e mensais.\n- Vínculo das lojas do Invater com as marcas da planilha, com revisão quando o nome não puder ser identificado com segurança.\n- Histórico de creators, acompanhamento de amostras e plano diário na aba Invater.\n- Conciliação de registros manuais antes da importação, para evitar duplicidade. Rascunhos não contam como convites enviados.\n- Ajustes de desempenho durante a rolagem, campos numéricos e janelas de edição.\n\nA sincronização consulta a pasta do Invater selecionada em cada computador. Configure esse caminho na aba Invater; mantenha o E-Control aberto para sincronizar. A confirmação final dos envios continua no Invater/TikTok Shop.\n\nPara atualizar: clique em Verificar atualizações, aguarde o download, salve suas alterações e feche o aplicativo. O pacote será instalado ao fechar. Para primeira instalação, baixe E-Control-Setup-0.11.2.exe.\n\nO aplicativo continua em versão beta. Cada pessoa usa sua própria conta Google e precisa de acesso à empresa e à planilha. O pacote de atualização é verificado com a chave já distribuída aos computadores.\n'
-           published=api('PATCH',f'/repos/{TARGET}/releases/{release_id}',{'tag_name':TAG,'name':'E-Control 0.11.2 â€” Matz Inc.','body':body,'draft':False,'prerelease':False,'make_latest':'true'})
+           published=api('PATCH',f'/repos/{TARGET}/releases/{release_id}',{'tag_name':TAG,'name':'E-Control 0.11.2 — Matz Inc.','body':body,'draft':False,'prerelease':False,'make_latest':'true'})
            latest=api('GET','/repos/'+TARGET+'/releases/latest')
            if latest['id']!=published['id'] or latest['draft'] or latest['tag_name']!=TAG:raise RuntimeError('Latest release verification failed')
            print('Release published: '+latest['html_url'])
