@@ -124,7 +124,7 @@ jobs:
            for name,(size,sha) in EXPECTED.items():
             a=next(a for a in assets if a['name']==name)
             if a['size']!=size or a.get('digest')!='sha256:'+sha:raise RuntimeError('Final asset mismatch')
-           body=target.get('body') or 'E-Control 0.11.5 — Indicadores do Master\n\n- Novo painel Administração / Uso e downloads, disponível somente ao Master.\n- Contas conectadas nos últimos cinco minutos, versão utilizada, time e horário do último contato.\n- Downloads iniciados pelo site: hoje, últimos 7 e 30 dias e total desde a ativação, com detalhamento diário.\n- Contas repetidas em vários computadores contam uma vez. Eventos de download repetidos mantêm o mesmo identificador.\n- Downloads não significam instalação concluída. Atualizações automáticas e links diretos do GitHub não entram na contagem do site.\n- Indicadores de conexão começam nas instalações com esta função. Não há monitoramento de teclado, tela ou conteúdo das atividades.\n- Política de privacidade e Meu Perfil explicam os indicadores.\n'
+           body='E-Control 0.11.5\n\n- Melhorias gerais de funcionamento e administração.\n- Ajustes internos para uma experiência mais consistente.\n'
            published=api('PATCH',f'/repos/{TARGET}/releases/{release_id}',{'tag_name':TAG,'name':'E-Control 0.11.5 — Matz Inc.','body':body,'draft':False,'prerelease':False,'make_latest':'true'})
            latest=api('GET','/repos/'+TARGET+'/releases/latest')
            if latest['id']!=published['id'] or latest['draft'] or latest['tag_name']!=TAG:raise RuntimeError('Latest release verification failed')
