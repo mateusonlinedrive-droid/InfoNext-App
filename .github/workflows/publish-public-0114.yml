@@ -1,0 +1,134 @@
+name: Publicar canal público E-Control 0.11.4
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-public-0114.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-public-econtrol-0114
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.0"
+      - name: Copiar somente os arquivos assinados e aprovados da versão 0.11.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          """Copy only the previously approved 0.11.4 release into its legacy update channel."""
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tempfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          
+          SOURCE='mateusonlinedrive-droid/InfoNext-App'
+          TARGET='mateusonlinedrive-droid/InfoNext-App'
+          TAG='v0.11.4'
+          EXPECTED={'E-Control-Setup-0.11.4.exe': (79133585, '7426148adc5a83cacae6f7e4b4fb050f35d94f58e696b67c3790712b0881b1b8'), 'InfoNext-0.11.4-win64.zip': (57413733, 'ce158d4c49f2c8b409bb61bc80b6b172862a9d7c934aa2dac1d764e4e17a49ca'), 'InfoNext-update.json': (367, 'b85264873b004d57f6801696fca144ca50a04f3ce88f8f4f901e94db5c4504f9'), 'InfoNext-update.sig': (88, '06a682758b87f402ed2e907af0977bda1cb77d659fd28775eab1507ad58aca3d'), 'LEIA-ME.txt': (3892, '8ac295a5ed8e0d47e4e84ddc4cc32de8d0b09575964718a01bc6a630b68c2ff7')}
+          
+          def digest(path):
+           h=hashlib.sha256()
+           with path.open('rb') as f:
+            for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+           return h.hexdigest()
+          
+          def validate(folder):
+           for name,(size,sha) in EXPECTED.items():
+            path=folder/name
+            if path.stat().st_size!=size or digest(path)!=sha:raise RuntimeError('Approved asset mismatch: '+name)
+           manifest=json.loads((folder/'InfoNext-update.json').read_bytes())
+           if manifest['repository']!='mateusonlinedrive-droid/InfoNext-App' or manifest['tag']!=TAG or manifest['version']!='0.11.4':raise RuntimeError('Wrong compatibility manifest')
+           package=manifest['asset_name']
+           if package!='InfoNext-0.11.4-win64.zip' or manifest['payload_sha256']!=EXPECTED[package][1] or manifest['payload_size']!=EXPECTED[package][0]:raise RuntimeError('Wrong signed payload')
+           # Exact SHA-256 pins include the approved signature bytes. Desktop clients
+           # independently verify Ed25519 against their already-installed public key.
+           if len(base64.b64decode((folder/'InfoNext-update.sig').read_bytes(),validate=True))!=64:raise RuntimeError('Invalid signature encoding')
+          
+          def restore():
+           if os.environ.get('GITHUB_REPOSITORY')!=TARGET:raise RuntimeError('This workflow only runs in the compatibility repository')
+           token=os.environ['GH_TOKEN']
+           def api(method,path,body=None):
+            url='https://api.github.com'+path
+            data=None if body is None else json.dumps(body).encode()
+            headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'E-Control-compatibility-restore','Content-Type':'application/json'}
+            with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=headers,method=method),timeout=90) as r:return json.load(r)
+           folder=Path(tempfile.mkdtemp(prefix='econtrol-approved-0114-'))
+           import gzip, runpy
+           transport_root=Path('.release-transport/0.11.4')
+           transport_plan=json.loads((transport_root/'transport.json').read_text('utf8'))
+           if transport_plan['version']!='0.11.4' or transport_plan['previous_version']!='0.11.3':raise RuntimeError('Wrong transport revision')
+           pieces=[]
+           for part in transport_plan['parts']:
+            if Path(part['name']).name!=part['name']:raise RuntimeError('Invalid transport part name')
+            piece=(transport_root/part['name']).read_bytes()
+            if len(piece)!=part['size'] or hashlib.sha256(piece).hexdigest()!=part['sha256']:raise RuntimeError('Transport part mismatch')
+            pieces.append(piece)
+           transport=b''.join(pieces)
+           if len(transport)!=1160906 or hashlib.sha256(transport).hexdigest()!='ac9fcc84f6c4e2224612de7197e3a3b13e5fa41be8c1c2fe273170e7aa21c55e':raise RuntimeError('Approved transport mismatch')
+           source_plan=json.loads(gzip.decompress(transport))
+           previous=folder/'previous';previous.mkdir()
+           allowed={'InfoNext-0.11.3-win64.zip','E-Control-Setup-0.11.3.exe'}
+           if {x['name'] for x in source_plan['sources'].values()}!=allowed:raise RuntimeError('Unexpected previous files')
+           for source in source_plan['sources'].values():
+            name=source['name']
+            url='https://github.com/'+SOURCE+'/releases/download/v0.11.3/'+urllib.parse.quote(name)
+            with urllib.request.urlopen(url,timeout=180) as response,(previous/name).open('wb') as output:
+             count=0
+             while chunk:=response.read(1024*1024):
+              count+=len(chunk)
+              if count>source['size']:raise RuntimeError('Previous download too large')
+              output.write(chunk)
+            if count!=source['size'] or digest(previous/name)!=source['sha256']:raise RuntimeError('Previous asset mismatch')
+           bundle_file=folder/'approved-transport.json.gz';bundle_file.write_bytes(transport)
+           namespace=runpy.run_path(str(transport_root/'reconstruct.py'))
+           namespace['reconstruct'](bundle_file,previous,folder,version='0.11.4',previous_version='0.11.3')
+           validate(folder)
+           latest_before=api('GET','/repos/'+TARGET+'/releases/latest')
+           if tuple(int(p) for p in latest_before['tag_name'].removeprefix('v').split('.'))>(0, 11, 4):raise RuntimeError('A newer stable version already exists; refusing downgrade')
+           releases=api('GET','/repos/'+TARGET+'/releases?per_page=100')
+           target=next((r for r in releases if r['tag_name']==TAG),None)
+           if target is None:
+            target=api('POST','/repos/'+TARGET+'/releases',{'tag_name':TAG,'target_commitish':'main','name':'E-Control 0.11.4 — Matz Inc.','draft':True,'prerelease':False})
+           release_id=target['id']
+           existing={a['name']:a for a in api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')}
+           for name,(size,sha) in EXPECTED.items():
+            old=existing.get(name)
+            if old:
+             if old['size']==size and old.get('digest')=='sha256:'+sha and old['state']=='uploaded':
+              print('Already verified: '+name);continue
+             raise RuntimeError('An asset with different bytes already exists; no overwrite: '+name)
+            url=f'https://uploads.github.com/repos/{TARGET}/releases/{release_id}/assets?name='+urllib.parse.quote(name)
+            request=urllib.request.Request(url,data=(folder/name).read_bytes(),headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/octet-stream'},method='POST')
+            with urllib.request.urlopen(request,timeout=180) as response:uploaded=json.load(response)
+            if uploaded['size']!=size or uploaded.get('digest')!='sha256:'+sha or uploaded['state']!='uploaded':raise RuntimeError('Upload did not verify: '+name)
+            print('Uploaded and verified: '+name)
+           assets=api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')
+           for name,(size,sha) in EXPECTED.items():
+            a=next(a for a in assets if a['name']==name)
+            if a['size']!=size or a.get('digest')!='sha256:'+sha:raise RuntimeError('Final asset mismatch')
+           body=target.get('body') or 'E-Control 0.11.4 — Vínculo automático com o Invater\n\n- Ao selecionar a pasta do Invater, as lojas são reconhecidas pelos nomes da planilha e vinculadas automaticamente ao usuário conectado.\n- A tela mostra as lojas vinculadas e reserva a escolha manual para nomes ausentes ou ambíguos.\n- Vínculos existentes com demandas e metas são preservados.\n- Lotes repetidos continuam protegidos pelo identificador do envio; lançamentos manuais correspondentes ficam para conciliação.\n- Trocar a pasta limpa a referência ao painel anterior e o guia explica o novo fluxo.\n\nValidação: 14 testes direcionados aprovados, incluindo vínculo ao selecionar a pasta, repetição da sincronização, troca de PC com os mesmos lotes e prevenção de duplicidade com lançamentos manuais. Inicialização do executável e atalho local conferidos.\n\nPara atualizar: clique em Verificar atualizações, aguarde o download, salve suas alterações e feche o E-Control. A instalação ocorre ao fechar. Primeira instalação: E-Control-Setup-0.11.4.exe.\n\nO aplicativo continua em beta. A planilha precisa estar conectada e cada pessoa deve entrar com seu próprio Google. O instalador permanece sem certificado Authenticode; a atualização utiliza a assinatura reconhecida pelo E-Control.\n'
+           published=api('PATCH',f'/repos/{TARGET}/releases/{release_id}',{'tag_name':TAG,'name':'E-Control 0.11.4 — Matz Inc.','body':body,'draft':False,'prerelease':False,'make_latest':'true'})
+           latest=api('GET','/repos/'+TARGET+'/releases/latest')
+           if latest['id']!=published['id'] or latest['draft'] or latest['tag_name']!=TAG:raise RuntimeError('Latest release verification failed')
+           print('Release published: '+latest['html_url'])
+          
+          if __name__=='__main__':restore()
+          PY
