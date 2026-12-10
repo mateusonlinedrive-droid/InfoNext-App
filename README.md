@@ -1,7 +1,7 @@
 <p align="center"><img src=".github/assets/e-control-cover.svg" alt="E-Control — Sua operação. No controle. Matz Inc." width="100%"></p>
 
 <p align="center">
-<a href="https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/download/v0.11.3/E-Control-Setup-0.11.3.exe"><img src=".github/assets/download-windows.svg" alt="Baixar E-Control 0.11.3 para Windows" width="250" height="52"></a>
+<a href="https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/latest"><img src=".github/assets/download-windows.svg" alt="Baixar E-Control para Windows" width="250" height="52"></a>
 &nbsp;
 <a href="https://github.com/mateusonlinedrive-droid/InfoNext-App/releases"><img src=".github/assets/view-releases.svg" alt="Ver versões e novidades" width="180" height="52"></a>
 </p>
@@ -50,6 +50,7 @@ O E-Control reúne a planilha da operação, as entregas da equipe e os registro
 | **Demandas e metas** | Responsáveis, marcas, prazos, checklist e metas separadas por loja. |
 | **Criar ação** | Registro de convites enviados e amostras aprovadas sem exigir uma nova demanda. |
 | **Invater integrado** | Consulta da pasta local, vínculo entre lojas e marcas e sincronização dos envios confirmados. |
+| **Rotina diária** | Metas por loja, fila de até cinco navegadores e troca automática após a meta, preservando rascunhos e a confirmação manual de envio. |
 | **Creators e amostras** | Histórico de convites e acompanhamento das etapas das amostras. |
 | **Relatórios** | HTML semanal e mensal com totais e detalhamento por empresa, além de texto organizado. |
 | **Pessoas e times** | Organização de times, cargos e vínculos pelos administradores. |
