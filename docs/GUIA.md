@@ -44,9 +44,17 @@ A sincronização da pasta local depende do E-Control aberto neste computador. C
 
 ## Relatórios
 
-Gere o período pela Visão geral ou pelos recursos de relatório em Demandas. O HTML organiza totais, empresas e produção do período. O texto organizado é uma alternativa para compartilhamento simples. Confira pessoa, data e filtros antes de gerar.
+Abra **Relatórios e histórico → Meus relatórios** para consultar os arquivos recentes, pesquisar por pessoa, loja ou período e marcar favoritos. **Novo semanal** e **Novo mensal** abrem o gerador. Os atalhos da Visão geral e de Demandas continuam disponíveis.
+
+Em **Pasta dos relatórios → Escolher pasta**, defina onde os próximos arquivos serão salvos diretamente. A mesma opção aparece no gerador. A preferência vale para sua conta Google neste computador; arquivos anteriores permanecem onde estão. Nomes repetidos recebem um número, sem substituir o relatório anterior. **Escolher a cada salvamento** restaura a escolha individual do destino.
+
+O HTML organiza totais, empresas e produção do período. Texto organizado é uma alternativa para compartilhamento simples. Confira pessoa, data e filtros antes de gerar. Cada arquivo salvo entra na biblioteca local; **Adicionar arquivo** inclui relatórios antigos, **Mostrar pasta** localiza o arquivo e **Localizar arquivo** corrige o caminho de um arquivo movido. A biblioteca não é sincronizada entre PCs. **Dados da planilha** preserva a consulta das tabelas históricas e **Fechamentos de sexta** dá acesso aos relatórios arquivados pelo serviço.
 
 [Leia o guia dos relatórios](RELATORIOS_DE_DESEMPENHO.md).
+
+## Guia dentro do aplicativo
+
+Em **Guia do aplicativo**, escolha uma tarefa ou pesquise por assunto. As instruções mostram um passo por vez; detalhes adicionais ficam recolhidos. Os exemplos interativos de fila, contagem e cargos são demonstrativos e não executam ações reais. Use os atalhos para abrir a tela correspondente quando estiver pronto.
 
 ## Equipe e perfil
 

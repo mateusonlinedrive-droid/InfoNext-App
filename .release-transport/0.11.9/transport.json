@@ -1,0 +1,45 @@
+{
+  "version": "0.11.9",
+  "previous_version": "0.11.6",
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "size": 524288,
+      "sha256": "e82c4e6b598c80661b29401b951690c565361c0bbb945815f3086d453bbd618a"
+    },
+    {
+      "name": "part-001.bin",
+      "size": 524288,
+      "sha256": "c586cf80f5340ced3380f80986459a0103e3cb90380c1db4291b122a4027d044"
+    },
+    {
+      "name": "part-002.bin",
+      "size": 212442,
+      "sha256": "e6054c971a1530b65877b96113b1d3128f6b95ef28d1fe6fa7c522e36db816ab"
+    }
+  ],
+  "size": 1261018,
+  "sha256": "ea6f04c5ae43a0b0a09b8afda80df07b5b9a2c96d74f9bbc3b72166477bc4489",
+  "output_assets": {
+    "E-Control-Setup-0.11.9.exe": {
+      "size": 79578543,
+      "sha256": "2219e76e8d3a19fb9033253fa838ff4df130dcbcf3932a07375a238aa49adfeb"
+    },
+    "InfoNext-0.11.9-win64.zip": {
+      "size": 57985533,
+      "sha256": "c7483879e0c994f5c42bf5438594db375c862571a9d7cea8893552f18f93f1da"
+    },
+    "InfoNext-update.json": {
+      "size": 367,
+      "sha256": "2109b5972735bf7ead2cd76a38bfd44a9d3d20192af61d3c19783206a3299e62"
+    },
+    "InfoNext-update.sig": {
+      "size": 88,
+      "sha256": "eae33ec64ba192ee9cd786ea89c709ccd63b0431e8971c32dee9efdcd69c5596"
+    },
+    "LEIA-ME.txt": {
+      "size": 3892,
+      "sha256": "8ac295a5ed8e0d47e4e84ddc4cc32de8d0b09575964718a01bc6a630b68c2ff7"
+    }
+  }
+}

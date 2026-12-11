@@ -52,7 +52,8 @@ O E-Control reúne a planilha da operação, as entregas da equipe e os registro
 | **Invater integrado** | Consulta da pasta local, vínculo entre lojas e marcas e sincronização dos envios confirmados. |
 | **Rotina diária** | Metas por loja, fila de até cinco navegadores e troca automática após a meta, preservando rascunhos e a confirmação manual de envio. |
 | **Creators e amostras** | Histórico de convites e acompanhamento das etapas das amostras. |
-| **Relatórios** | HTML semanal e mensal com totais e detalhamento por empresa, além de texto organizado. |
+| **Relatórios** | HTML semanal e mensal, histórico de arquivos, favoritos e pasta de destino configurável. |
+| **Guia interativo** | Passos curtos por tarefa, busca por assunto e exemplos para aprender sem executar operações. |
 | **Pessoas e times** | Organização de times, cargos e vínculos pelos administradores. |
 | **Meu perfil** | Identidade da conta Google e alteração do nome exibido. |
 | **Conversas opcionais** | Comunicação geral e por time, quando utilizada pela equipe. |

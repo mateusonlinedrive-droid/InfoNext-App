@@ -1,4 +1,4 @@
-# Metas e relatórios de desempenho · E-Control 0.10.5
+# Metas e relatórios de desempenho · E-Control
 
 O serviço central mantém os lançamentos, relatórios e fechamentos semanais. O produto continua em beta.
 
@@ -22,7 +22,11 @@ O criador ou Supervisor pode ajustar metas, com controle de versão. Uma loja co
 - Na lista: **Relatórios**, selecione pessoa, Semana ou Mês e uma data de referência.
 - Na visão geral: **Relatório semanal** ou **Relatório mensal** gera o HTML da pessoa conectada.
 - Na janela de relatórios: **Consultar fechamentos de sexta-feira** permite salvar um relatório semanal arquivado em HTML.
-- Escolha **Gerar e salvar HTML** ou **Gerar e salvar texto** e o destino do arquivo.
+- Na central **Relatórios e histórico**, use **Novo semanal**, **Novo mensal** ou **Fechamentos de sexta**.
+- Em **Pasta dos relatórios → Escolher pasta**, defina o destino padrão. A preferência é local por conta Google e também pode ser alterada no gerador.
+- Escolha **Gerar e salvar HTML** ou **Gerar e salvar texto**. Com uma pasta definida, o arquivo vai diretamente para ela; nomes repetidos recebem um número para preservar os arquivos anteriores. Sem pasta padrão, uma janela permite escolher o destino a cada exportação.
+
+Os arquivos salvos entram automaticamente em **Meus relatórios**, com busca, filtros e favoritos. **Adicionar arquivo** inclui relatórios antigos em HTML, texto ou PDF. **Localizar arquivo** corrige caminhos movidos e **Mostrar pasta** abre sua localização. A biblioteca e a preferência de pasta não são compartilhadas entre computadores. **Dados da planilha** preserva a consulta anterior das tabelas históricas.
 
 A semana fecha às sextas-feiras, 18h em São Paulo; o mês segue o calendário. O fechamento automático arquiva um relatório por pessoa antes de reiniciar os indicadores semanais. Demandas abertas, lançamentos e totais mensais permanecem. Datas de conclusão usam America/Sao_Paulo. O Executor consulta apenas seu desempenho; o Account, o próprio e o de seus Executores; o Supervisor, o time. Ser Admin ou Master, isoladamente, não concede acesso operacional a todos os relatórios.
 

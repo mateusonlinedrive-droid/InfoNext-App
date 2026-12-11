@@ -1,0 +1,11 @@
+E-Control 0.11.9 — Central de relatórios e guia interativo
+
+- Guia por tarefas, com passos curtos, busca e exemplos interativos.
+- Central com relatórios recentes, favoritos e busca por pessoa, loja ou período.
+- Inclusão automática dos relatórios salvos e importação de arquivos existentes.
+- Acesso ao arquivo, à pasta, aos dados da planilha e aos fechamentos de sexta.
+- Escolha uma pasta padrão na central ou no gerador de relatórios.
+- Salve os próximos relatórios diretamente no destino escolhido.
+- Preserve os arquivos anteriores com nomes numerados para novas cópias.
+- Troque a pasta ou volte a escolher o destino a cada salvamento.
+- Preferência local por conta Google, com aviso quando a pasta não está disponível.
